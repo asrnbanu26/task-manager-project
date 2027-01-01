@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -19,6 +20,22 @@ pipeline {
         stage('Docker Build') {
             steps {
                 bat '"C:\\Users\\Asrin banu\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t task-manager:jenkins .'
+            }
+        }
+
+        stage('Docker Deploy') {
+            steps {
+                bat 'docker stop task-manager-jenkins || exit /b 0'
+                bat 'docker rm task-manager-jenkins || exit /b 0'
+                bat 'docker run -d -p 5001:5000 --name task-manager-jenkins task-manager:jenkins'
+            }
+        }
+
+        stage('Docker Deploy') {
+            steps {
+                bat '"C:\\Users\\Asrin banu\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" stop task-manager-jenkins || exit /b 0'
+                bat '"C:\\Users\\Asrin banu\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" rm task-manager-jenkins || exit /b 0'
+                bat '"C:\\Users\\Asrin banu\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run -d -p 5001:5000 --name task-manager-jenkins task-manager:jenkins'
             }
         }
     }
