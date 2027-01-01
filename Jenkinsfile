@@ -18,11 +18,10 @@ pipeline {
 }
 
         stage('Docker Build') {
-            steps {
-                bat 'docker build -t task-manager:jenkins .'
-            }
-        }
+    steps {
+        bat '"C:\\Users\\Asrin banu\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t task-manager:jenkins .'
     }
+}
 
     post {
         success {
