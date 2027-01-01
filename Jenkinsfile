@@ -11,11 +11,11 @@ pipeline {
         }
 
         stage('Python Validation') {
-            steps {
-                bat 'python --version'
-                bat 'python -m py_compile app.py'
-            }
-        }
+    steps {
+        bat '"C:\\Users\\Asrin banu\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" --version'
+        bat '"C:\\Users\\Asrin banu\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" -m py_compile app.py'
+    }
+}
 
         stage('Docker Build') {
             steps {
