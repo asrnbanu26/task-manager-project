@@ -1,0 +1,10 @@
+const modal=document.querySelector('#modal'),form=document.querySelector('#taskForm');
+document.querySelector('#add').onclick=()=>modal.classList.remove('hidden');
+document.querySelector('#close').onclick=()=>modal.classList.add('hidden');
+form.onsubmit=async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form));await fetch('/api/tasks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});location.reload()};
+document.querySelector('#theme').onclick=()=>document.body.classList.toggle('dark');
+document.querySelector('#search').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.task').forEach(t=>t.style.display=t.dataset.title.includes(q)?'':'none')};
+let dragged=null;
+document.querySelectorAll('.task').forEach(card=>{card.ondragstart=()=>dragged=card;});
+document.querySelectorAll('.column').forEach(col=>{col.ondragover=e=>e.preventDefault();col.ondrop=async e=>{e.preventDefault();if(!dragged)return;await fetch('/api/tasks/'+dragged.dataset.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:col.dataset.status})});col.querySelector('.cards').appendChild(dragged);dragged=null;};});
+document.querySelectorAll('.plus').forEach(btn=>btn.onclick=()=>document.querySelector('#add').click());

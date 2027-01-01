@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task Manager</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><aside class="sidebar"><div class="logo">8jet</div><nav><a class="active" title="Home">⌂</a><a title="Boards">▤</a><a title="Documents">▧</a><a title="Notifications">♧</a><a title="Settings">⚙</a></nav></aside>
+<main><header><button class="back">‹</button><input id="search" placeholder="⌕  Task, Project, User..."><div class="header-right"><button id="theme" title="Toggle theme">☾</button><button>♧</button><div class="avatar">A</div><span>⌄</span></div></header>
+<section class="heading"><div><small>Main / Home</small><h1>Task Manager</h1></div><div class="view">View by: <button class="selected">Project</button><button>User</button></div></section>
+<section class="filters"><button>Project⌄</button><button>Date or Period⌄</button><button>Status⌄</button><button>Filter⌄</button><span class="spacer"></span><button id="add">＋ Add task</button></section>
+<section class="board" id="board">
+{% for status,color in [('Not started yet','grey'),('In Progress','cyan'),('Complete','green'),('Delay','orange')] %}
+<div class="column" data-status="{{status}}"><div class="column-head"><span class="dot {{color}}"></span><strong>{{status}}</strong><span class="more">•••</span><button class="plus" title="Add task">＋</button></div><div class="cards">
+{% for t in tasks if t.status==status %}
+<article class="task" draggable="true" data-id="{{t.id}}" data-title="{{t.title|lower}}">
+<div class="task-title">{{t.title}}</div><p>{{t.description}}</p>
+<div class="deadline"><i></i>{{'Deadline: ' if t.deadline!='Temporary delay' else ''}}{{t.deadline}}</div>
+<div class="progress-label"><span>Progress</span><span>{{t.progress}}%</span></div><div class="progress"><span style="width:{{t.progress}}%"></span></div>
+<div class="task-foot">{% if t.category %}<span class="tag">{{t.category}}</span>{% endif %}<span class="people"><b>●</b><b>●</b><b>●</b> <small>+2</small></span></div></article>
+{% endfor %}</div></div>{% endfor %}
+</section></main>
+<div class="modal hidden" id="modal"><form id="taskForm"><div class="modal-card"><button type="button" class="close" id="close">×</button><h2>Add task</h2><label>Task name<input name="title" required placeholder="Task title"></label><label>Description<input name="description" placeholder="Description"></label><label>Deadline<input name="deadline" placeholder="DD-MM-YY"></label><label>Category<input name="category" placeholder="Development"></label><label>Status<select name="status"><option>Not started yet</option><option>In Progress</option><option>Complete</option><option>Delay</option></select></label><button class="primary">Create task</button></div></form></div>
+<script src="{{url_for('static',filename='app.js')}}"></script></body></html>
